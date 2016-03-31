@@ -45,10 +45,8 @@ To execute a payment transaction , do the following
             };
 ####Execute the request 
 Use request payment function to ask a user to pay you 
+
     var response = gateway.RequestPayment(request);
-
-            //check the response 
-
             if (response.ResponseCode == 100)
             {
                 //OK 
@@ -56,12 +54,12 @@ Use request payment function to ask a user to pay you
             else
             {
                 //NOT OK  
-}
+            }
 
 Use deposit function to add money to your users account  
 
-          var response = gateway.Deposit(request);  
-if (response.ResponseCode ==100)
+          var response = gateway.Deposit(request);
+            if (response.ResponseCode == 100)
             {
                 //OK 
             }
