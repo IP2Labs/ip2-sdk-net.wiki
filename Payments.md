@@ -14,7 +14,7 @@ To execute a payment transaction , do the following
                 Password = "YOUR_PASSWORD",
             };
 ####Add payment parameters 
-//Payment  Params 
+    //Payment  Params 
             var paymentParams = new Dictionary<string, object>();
             paymentParams.Add("AccountId", "256776120056");
             paymentParams.Add("Message", "MESSAGE_THAT_WILL_BE_DISPLAYED_TO_USER_POST_PAYMENT_REQUEST");
