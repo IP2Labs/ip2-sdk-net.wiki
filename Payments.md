@@ -59,6 +59,7 @@ Use request payment function to ask a user to pay you
 }
 
 Use deposit function to add money to your users account  
+
           var response = gateway.Deposit(request);  
 if (response.ResponseCode ==100)
             {
