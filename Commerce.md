@@ -1,4 +1,4 @@
-To execute a payment transaction , do the following 
+To execute a commerce transaction , do the following 
 ####Create gateway 
     gateway = new IP2Gateway
             {
