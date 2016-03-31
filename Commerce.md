@@ -54,7 +54,7 @@ var channelParams = new Dictionary<string, object>();
             }
 
 ###Instant Payment notification 
-The payment process on IP2 is asynchronous and in instances where user approval is required may take minutes to complete. 
+The commerce process on IP2 is asynchronous and in instances where user approval is required may take minutes to complete. 
 We call you back after a payment has been completed 
 
     ///Sample code for IPN  
