@@ -44,6 +44,7 @@ To execute a payment transaction , do the following
                 ClientReference = clientParams
             };
 ####Execute the request 
+Use request payment function to ask a user to pay you 
     var response = gateway.RequestPayment(request);
 
             //check the response 
@@ -57,6 +58,19 @@ To execute a payment transaction , do the following
                 //NOT OK  
 }
 
+Use deposit function to add money to your users account  
+    var response = gateway.Deposit(request); 
+
+            //check the response 
+
+            if (response.ResponseCode ==100)
+            {
+                //OK 
+            }
+            else
+            {
+                //NOT OK  
+            }
 ###Instant Payment notification 
 The payment process on IP2 is asynchronous and in instances where user approval is required may take minutes to complete. 
 We call you back after a payment has been completed 
