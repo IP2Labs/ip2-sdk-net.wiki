@@ -30,3 +30,29 @@ To execute a payment transaction , do the following
             channelParams.Add("MESSAGE", "MESSAGE TO DELIVER AFTER SUCCESSFULL TRANSACTION");
 
 
+####Create the payment request 
+    var request = new PaymentRequest
+            {
+                RequestId = Guid.NewGuid().ToString(),
+                BatchId = Guid.NewGuid().ToString(),
+                Amount = 1000,
+                Channel = "SMS",
+                Payment = "MTNUGMOMO",
+                Memo = "Memo about the service",
+                ChannelReference = channelParams,
+                PaymentReference = paymentParams,
+                ClientReference = clientParams
+            };
+####Execute the request 
+    var response = gateway.RequestPayment(request);
+
+            //check the response 
+
+            if (response.ResponseCode == 100)
+            {
+                //OK 
+            }
+            else
+            {
+                //NOT OK  
+}
