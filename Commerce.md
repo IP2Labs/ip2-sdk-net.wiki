@@ -14,8 +14,7 @@ To execute a commerce transaction , do the following
             productParams.Add("Name", "Airtime");
             productParams.Add("PhoneNumber", "256776120056");
             productParams.Add("Amount", "1000");            //Payment  Params 
-
-var channelParams = new Dictionary<string, object>();
+            var channelParams = new Dictionary<string, object>();
             channelParams.Add("Channel", "SMS");
             channelParams.Add("PhoneNumber", "256776120056");
             channelParams.Add("Message", "You have sent 2000 to bro");
@@ -23,10 +22,8 @@ var channelParams = new Dictionary<string, object>();
             var metadataParams = new Dictionary<string, object>();
             metadataParams.Add("Location", "00");
 
-
-
 ####Create the commerce request 
-    var request = new CommerceRequest
+        var request = new CommerceRequest
             {
                 RequestId = Guid.NewGuid().ToString(),
                 BatchId = Guid.NewGuid().ToString(),
