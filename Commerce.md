@@ -1,6 +1,6 @@
 To execute a commerce transaction , do the following 
 ####Create gateway 
-  IP2Gateway gateway = new IP2Gateway(Environment.SANDBOX, subscriptionId, accountId, username, password);
+    IP2Gateway gateway = new IP2Gateway(Environment.SANDBOX, subscriptionId, accountId, username, password);
 ####Add commerce parameters 
     //Commerce  Params 
            Map<String,Object> channelReference = new HashMap<String, Object>();
