@@ -5,49 +5,34 @@ Payments have the following functionality
 
 To execute a payment transaction , do the following 
 ####Create gateway 
-    gateway = new IP2Gateway
-            {
-                Enviroment = IP2.Gateway.Enum.Enviroment.SANDBOX,
-                SubscriptionId = "YOUR_SUBSCRIPTION_ID",
-                AccountId = "YOUR_ACCOUNT_ID",
-                Username = "YOUR_USER_NAME",
-                Password = "YOUR_PASSWORD",
-            };
+    IP2Gateway gateway = new IP2Gateway(Environment.SANDBOX, YOUR_SUBSCRIPTIONID, YOUR_ACCOUNT_ID,YOUR_USERID,YOUR_PASSWORD);
 ####Add payment parameters 
     //Payment  Params 
-            var paymentParams = new Dictionary<string, object>();
-            paymentParams.Add("AccountId", "256776120056");
-            paymentParams.Add("Message", "MESSAGE_THAT_WILL_BE_DISPLAYED_TO_USER_POST_PAYMENT_REQUEST");
-            //Product Params 
-            var clientParams = new Dictionary<string, object>();
-            clientParams.Add("YOURID1", "ID FROM YOUR SYSTEM");
-            clientParams.Add("YOURID2", "ID FROM YOUR SYSTEM");
-            clientParams.Add("YOURIDN", "ADD AS MANY ID'S");
-            //Channel Reference Params 
-            var channelParams = new Dictionary<string, object>();
-            channelParams.Add("Channel", "SMS/EMAIL/APP");
-            channelParams.Add("Account", "PHONE/EMAIL/APPID");
-            channelParams.Add("MESSAGE", "MESSAGE TO DELIVER AFTER SUCCESSFULL TRANSACTION");
-
-
+              Map<String,Object> paymentReference = new HashMap<>();
+              paymentReference.put("PhoneNumber","MM_PHONE_NUMBER");
+              paymentReference.put("Message", "Message");
+            //Channel Params 
+              Map<String,Object> channelReference = new HashMap<String, Object>();
+              channelReference.put("PhoneNumber","PHONE";
+              channelReference.put("Message","Message");
+            
 ####Create the payment request 
-    var request = new PaymentRequest
-            {
-                RequestId = Guid.NewGuid().ToString(),
-                BatchId = Guid.NewGuid().ToString(),
-                Amount = 1000,
-                Channel = "SMS",
-                Payment = "MTNUGMOMO",
-                Memo = "Memo about the service",
-                ChannelReference = channelParams,
-                PaymentReference = paymentParams,
-                ClientReference = clientParams
-            };
+    PaymentRequest request = new PaymentRequest(
+                       IP2GatewayUtils.generateUniqueID(), 
+                       IP2GatewayUtils.generateUniqueID(),
+                       new BigDecimal("500"), 
+                       "CHANNEL_TO_USE", 
+                       "PAYMENT_METHOD_TO_USE", 
+                       "MEMO_OF_TRANSACTION",
+                       channelReference,
+                       paymentReference,
+                       null,
+                       null);
 ####Execute the request 
 Use request payment function to ask a user to pay you 
 
-    var response = gateway.RequestPayment(request);
-            if (response.ResponseCode == 100)
+    IP2Response response =  gateway.requestPayment(request);
+            if (response.ResponseCode == 0)
             {
                 //OK 
             }
@@ -58,7 +43,7 @@ Use request payment function to ask a user to pay you
 
 Use deposit function to add money to your users account  
 
-          var response = gateway.Deposit(request);
+          IP2Response response =  gateway.deposit(request);;
             if (response.ResponseCode == 100)
             {
                 //OK 
