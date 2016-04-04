@@ -1,32 +1,43 @@
 To execute a commerce transaction , do the following 
 ####Create gateway 
-    IP2Gateway gateway = new IP2Gateway(Environment.SANDBOX, subscriptionId, accountId, username, password);
+    gateway = new IP2Gateway
+            {
+                Enviroment = IP2.Gateway.Enum.Enviroment.SANDBOX,
+                SubscriptionId = "YOUR_SUBSCRIPTION_ID",
+                AccountId = "YOUR_ACCOUNT_ID",
+                Username = "YOUR_USER_NAME",
+                Password = "YOUR_PASSWORD",
+            };
 ####Add commerce parameters 
     //Commerce  Params 
-           Map<String,Object> channelReference = new HashMap<String, Object>();
-              channelReference.put("PhoneNumber","256777110054");
-              channelReference.put("Message","Airtime for naphlin");
-              
-              Map<String,Object> productReference = new HashMap<>();
-              productReference.put("PhoneNumber","256777110054");
-              productReference.put("Name", "AIRTIME");
+                        var productParams = new Dictionary<string, object>();
+            productParams.Add("Name", "Airtime");
+            productParams.Add("PhoneNumber", "256776120056");
+            productParams.Add("Amount", "1000");            //Payment  Params 
+            var channelParams = new Dictionary<string, object>();
+            channelParams.Add("Channel", "SMS");
+            channelParams.Add("PhoneNumber", "256776120056");
+            channelParams.Add("Message", "You have sent 2000 to bro");
+            //MetaData Params 
+            var metadataParams = new Dictionary<string, object>();
+            metadataParams.Add("Location", "00");
 
 ####Create the commerce request 
-        CommerceRequest request = new CommerceRequest(
-                       IP2GatewayUtils.generateUniqueID(), 
-                       IP2GatewayUtils.generateUniqueID(),
-                       new BigDecimal("500"), 
-                       "CHANNEL", 
-                       "PRODUCT_NAME", 
-                       "MEMO",
-                       channelReference,
-                       productReference,
-                       null,
-                       null);
+        var request = new CommerceRequest
+            {
+                RequestId = Guid.NewGuid().ToString(),
+                BatchId = Guid.NewGuid().ToString(),
+                Amount = 1000,
+                Product = "AIRTIME",
+                Channel = "SMS",
+                Memo = "Memo about the service",
+                ChannelReference = channelParams,
+                ProductReference = productParams
+            };
 
 ####Execute the request 
 
-    IP2Response response =  gateway.purchase(request);
+    var response = gateway.Purchase(request);
 
             //check the response 
 
@@ -43,4 +54,4 @@ To execute a commerce transaction , do the following
 The commerce process on IP2 is asynchronous and in instances where user approval is required may take minutes to complete. 
 We call you back after a payment has been completed 
 
-    ///Sample code for IPN  
+    ///Sample code for IPN
