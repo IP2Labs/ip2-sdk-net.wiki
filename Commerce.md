@@ -8,6 +8,10 @@ To execute a commerce transaction , do the following
                 Username = "YOUR_USER_NAME",
                 Password = "YOUR_PASSWORD",
             };
+####Get list of products you can sell 
+    var products = gateway.GetProducts();
+####Get Product Items 
+    var productItems = gateway.GetProductItems(new Uri(PASS_IN_PRODUCT_URI)
 ####Add commerce parameters 
     //Commerce  Params 
                         var productParams = new Dictionary<string, object>();
